@@ -1,0 +1,49 @@
+{
+  "name": "atscript-odata-demo-react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Roastery in React: a wholesale desk whose page talks to an OData v4 service with Atscript OData's browser client",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "generate": "atscript-odata fetch https://demo.odata.atscript.dev/odata/v4/roastery --out src/generated/roastery.xml --language EN && asc -f dts",
+    "prepare": "asc -f dts",
+    "dev": "vite",
+    "build": "vite build",
+    "check": "asc -f dts && tsc --noEmit"
+  },
+  "dependencies": {
+    "@atscript/core": "0.2.56",
+    "@atscript/db": "0.1.247",
+    "@atscript/db-client": "0.1.247",
+    "@atscript/odata": "0.0.27",
+    "@atscript/odata-client": "0.0.27",
+    "@atscript/react-form": "0.1.244",
+    "@atscript/react-table": "0.1.244",
+    "@atscript/typescript": "0.2.56",
+    "@atscript/ui": "0.1.244",
+    "@atscript/ui-styles": "0.1.244",
+    "@uniqu/core": "0.6.1",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@unocss/preset-icons": "^66.7.0",
+    "@unocss/reset": "^66.7.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "typescript": "^7.1.2",
+    "unocss": "^66.7.0",
+    "unplugin-atscript": "0.2.56",
+    "vite": "^8.0.0",
+    "vunor": "0.6.0"
+  }
+}

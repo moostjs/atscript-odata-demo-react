@@ -1,0 +1,177 @@
+// The app's UI hints over the generated types: column widths, the column that fills a wide table, the form grid,
+// hidden fields and custom form fields (components/fields/, registered in lib/forms.ts).
+// The blocks change the generated types in place; src/odata.ts imports this file once, before the types are used.
+// A new record's form starts at the service's defaults (roast 3, on sale), which the generator writes as @meta.default.
+// https://odata.atscript.dev/guide/generating-models#enrich-the-generated-types
+import { Coffee, CoffeeRepriceParams, Order, OrderItem, receiveBeansParams } from '../generated/roastery'
+
+// `export annotate` also exports Coffee from this file: coffee-row.as imports it from here, so CoffeeRow gets these
+// hints in every build that includes it. https://atscript.dev/packages/typescript/ad-hoc-annotations#export-rules
+export annotate Coffee {
+    @ui.form.hidden
+    @ui.table.type 'text'
+    @ui.table.selectWith 'origin_code'
+    @ui.table.selectWith 'process_code'
+    @ui.table.selectWith 'roastLevel'
+    @ui.table.width '28ch'
+    @ui.table.fill
+    ID
+
+    // The form shows these five first. The cup score has a whole row: on a phone too, its grade fits into the input
+    @ui.form.order 1
+    name
+
+    @ui.form.order 2
+    @ui.form.grid.colSpan 'half', 'half'
+    @ui.table.width '15ch'
+    origin_code
+
+    @ui.form.hidden
+    originName
+
+    @ui.form.order 3
+    @ui.form.grid.colSpan 'half', 'half'
+    @ui.table.width '15ch'
+    region_code
+
+    @ui.form.hidden
+    regionName
+
+    @ui.form.order 4
+    @ui.table.width '11ch'
+    process_code
+
+    @ui.form.hidden
+    processName
+
+    @ui.form.component 'roast-scale'
+    @ui.table.width '9ch'
+    roastLevel
+
+    @ui.form.order 5
+    @ui.form.component 'cup-score'
+    @ui.table.width '13ch'
+    score
+
+    @ui.form.grid.colSpan 'half', 'half'
+    @ui.table.width '14ch'
+    price
+
+    @ui.form.grid.colSpan 'half', 'half'
+    costPrice
+
+    @ui.form.hidden
+    currency_code
+
+    @ui.form.grid.colSpan 'half', 'half'
+    @ui.table.width '13ch'
+    stockKg
+
+    @ui.form.hidden
+    modifiedAt
+}
+
+// The Reprice action's dialog
+annotate CoffeeRepriceParams {
+    @expect.message 'Enter a change in percent'
+    percent
+}
+
+// The dialog of "Receive beans…": the row says which coffee, the user how much of it
+annotate receiveBeansParams {
+    @ui.form.hidden
+    coffee
+}
+
+annotate Order {
+    @ui.form.hidden
+    @ui.table.type 'text'
+    @ui.table.width '9ch'
+    ID
+
+    @ui.form.hidden
+    @ui.table.width '13ch'
+    status_code
+
+    // First in the form, as picking it fills the country and the city. Set on create only (Core.Immutable in the
+    // $metadata, @db.writable.create in the generated type): the edit form shows the café read-only and never sends it.
+    // https://odata.atscript.dev/guide/generating-models#the-as-file
+    @ui.form.order 1
+    @ui.table.width '25ch'
+    @ui.table.fill
+    cafe_ID
+
+    @ui.form.order 2
+    @ui.form.grid.colSpan 'half'
+    @ui.table.width '21ch'
+    country_code
+
+    @ui.form.order 3
+    @ui.form.grid.colSpan 'half'
+    city
+
+    @ui.form.grid.colSpan 'half'
+    @ui.table.width '13ch'
+    deliveryDate
+
+    @ui.form.hidden
+    @ui.table.width '15ch'
+    orderDate
+
+    @ui.form.hidden
+    @ui.table.width '14ch'
+    total
+
+    @ui.form.hidden
+    countryName
+
+    @ui.form.hidden
+    cafeName
+
+    @ui.form.hidden
+    orderMonth
+
+    @ui.form.hidden
+    statusName
+
+    @ui.form.hidden
+    currency_code
+
+    @ui.form.hidden
+    modifiedAt
+}
+
+annotate OrderItem {
+    @ui.form.hidden
+    ID
+
+    @ui.form.hidden
+    order_ID
+
+    @ui.table.type 'text'
+    @ui.table.width '16ch'
+    @ui.table.fill
+    coffee_ID
+
+    @ui.form.component 'quantity'
+    @ui.form.grid.colSpan 'half', 'half'
+    @ui.table.width '15ch'
+    quantityKg
+
+    @ui.form.grid.colSpan 'half', 'half'
+    @ui.table.width '15ch'
+    unitPrice
+
+    @ui.form.hidden
+    @ui.table.width '11ch'
+    amount
+
+    @ui.form.hidden
+    coffeeName
+
+    @ui.form.hidden
+    currency_code
+
+    @ui.form.hidden
+    modifiedAt
+}
