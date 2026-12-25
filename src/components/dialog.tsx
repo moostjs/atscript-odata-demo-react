@@ -1,9 +1,7 @@
 // A dialog on Radix, in the looks of Atscript UI's own (its `as-action-form-*` classes).
-import { focusFirstField } from "@atscript/react-form";
+import { focusFirstField, useAsFocusReturn } from "@atscript/react-form";
 import { Dialog as Radix } from "radix-ui";
 import type { ReactNode } from "react";
-
-import { useFocusReturn } from "../lib/focus";
 
 interface DialogProps {
   open: boolean;
@@ -16,7 +14,7 @@ interface DialogProps {
 }
 
 export function Dialog({ open, onClose, title, description, className = "", children }: DialogProps) {
-  const returnFocus = useFocusReturn(open);
+  const returnFocus = useAsFocusReturn(open);
   return (
     <Radix.Root open={open} onOpenChange={onClose}>
       <Radix.Portal>

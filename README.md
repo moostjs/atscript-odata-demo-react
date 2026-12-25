@@ -35,7 +35,7 @@ Its orders are draft-enabled, as in SAP® CAP, and the app saves them like any o
 | `src/main.tsx`, `src/routes.tsx`, `src/app.tsx` | you | the entry, the routes, and the shell, whose first screen waits for the live `$metadata` |
 | `src/screens/` | you | Coffees, Orders, one order, a new order |
 | `src/components/` | you | what the screens are made of: the list page and its toolbar, the forms of a record, the side sheet, the dialogs; our own form fields in `fields/` |
-| `src/lib/` | you | what the screens share: reading a record, sending a form, a list's state in the address, the guard of unsaved edits, toasts, the focus, the theme |
+| `src/lib/` | you | what the screens share: reading a record, sending a form, a list's state in the address, the guard of unsaved edits, toasts, the theme |
 | `vite.config.ts` | you | the Vite plugins and the proxy to `ODATA_URL` |
 | `uno.config.ts`, `src/styles/app.css`, `public/` | you | the look: one palette on [vunor](https://vunor.atscript.dev), the fonts and the brand's images, and the layout |
 

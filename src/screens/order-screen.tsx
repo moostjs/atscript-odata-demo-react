@@ -30,11 +30,11 @@ function OrderPage({ id, item }: { id: number; item?: string }) {
   const { state } = useLocation();
   const navigate = useNavigate();
   const itemsOpen = !!order?.canConfirm; // the service takes no change to the items of a confirmed order
-  const openItem = (next?: unknown) =>
+  const openItem = (next?: number | "new") =>
     navigate(next ? `/orders/${id}/${next}` : `/orders/${id}`, { replace: true, state });
 
   // The items of this order alone: https://odata.atscript.dev/guide/relations
-  const table = useTable({
+  const table = useTable<roastery.OrderItem>({
     url: odata.urlOf(roastery.OrderItem),
     forceFilters: { order_ID: id },
     columnNames: useMediaQuery("(max-width: 719px)") ? phoneColumns : columns,
@@ -71,7 +71,7 @@ function OrderPage({ id, item }: { id: number; item?: string }) {
                       </button>
                     )}
                   </header>
-                  <AsTable onRowClick={itemsOpen ? (row) => openItem(row.ID) : undefined} />
+                  <AsTable<roastery.OrderItem> onRowClick={itemsOpen ? (row) => openItem(row.ID) : undefined} />
                 </section>
                 <section className="card layer-0 details">
                   <h2>Details</h2>

@@ -11,7 +11,7 @@ const MIN = 1;
 export function QuantityStepper(props: AsComponentProps<number | null>) {
   const { value, onChange, onBlur, emptiedValue, inputId, disabled, readonly, required, error, ariaDescribedBy } =
     props;
-  const kg = value || undefined; // a new item starts at 0: nothing chosen yet
+  const kg = value ?? undefined;
   const { inputProps } = useAsTextInput(kg, (text) => {
     const digits = text.replace(/\D/g, "");
     onChange(digits ? Number(digits) : (emptiedValue as null | undefined)); // `unknown` in the props

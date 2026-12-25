@@ -1,7 +1,6 @@
 // A question to answer before going on, in the looks of Atscript UI's own confirmations.
+import { useAsFocusReturn } from "@atscript/react-form";
 import { AlertDialog } from "radix-ui";
-
-import { useFocusReturn } from "../lib/focus";
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -20,7 +19,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
-  const returnFocus = useFocusReturn(open);
+  const returnFocus = useAsFocusReturn(open);
   return (
     <AlertDialog.Root open={open}>
       <AlertDialog.Portal>
