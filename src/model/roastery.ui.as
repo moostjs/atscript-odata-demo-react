@@ -17,7 +17,7 @@ export annotate Coffee {
     @ui.table.fill
     ID
 
-    // The form shows these five first. The cup score has a whole row: on a phone too, its grade fits into the input
+    // The form shows these five first, so the cup score sits beside the process and the roast scale has a row
     @ui.form.order 1
     name
 
@@ -38,6 +38,7 @@ export annotate Coffee {
     regionName
 
     @ui.form.order 4
+    @ui.form.grid.colSpan 'half', 'half'
     @ui.table.width '11ch'
     process_code
 
@@ -50,6 +51,7 @@ export annotate Coffee {
 
     @ui.form.order 5
     @ui.form.component 'cup-score'
+    @ui.form.grid.colSpan 'half', 'half'
     @ui.table.width '13ch'
     score
 

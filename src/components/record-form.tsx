@@ -1,10 +1,9 @@
 // The form of a record: a new one, or one that is edited. Leaving it with unsaved edits asks first (lib/leave-guard.tsx).
 import type { TAtscriptAnnotatedType, TAtscriptDataType } from "@atscript/typescript/utils";
-import { VersionMismatchError } from "@atscript/db-client";
-import { AsForm, useAsForm, useAsFormDef, useAsFormState } from "@atscript/react-form";
+import { VersionMismatchError, type PatchOf } from "@atscript/db-client";
+import { AsForm, focusFirstField, useAsForm, useAsFormDef, useAsFormState } from "@atscript/react-form";
 import { useEffect, useId, useLayoutEffect, useState } from "react";
 
-import { focusFirstField } from "../lib/focus";
 import { fieldComponents, fieldTypes, useNewForm, useSend } from "../lib/forms";
 import { useLeaveGuard } from "../lib/leave-guard";
 import { toast } from "../lib/toasts";
@@ -64,7 +63,7 @@ interface EditRecordFormProps<T extends TAtscriptAnnotatedType> extends RecordFo
   /** The record as read last. A newer version goes under the user's edits. */
   record: TAtscriptDataType<T>;
   /** Sends the changed fields, with the version of the record they were made on. */
-  save: (changes: Partial<TAtscriptDataType<T>>) => Promise<unknown>;
+  save: (changes: PatchOf<T>) => Promise<unknown>;
   /** Reads the record again. */
   reload: () => Promise<void>;
   remove?: () => Promise<unknown>;
@@ -90,7 +89,7 @@ export function EditRecordForm<T extends TAtscriptAnnotatedType>(props: EditReco
   async function submit() {
     setNotice("");
     try {
-      await save(form.getPatch() as Partial<TAtscriptDataType<T>>); // a patch comes without its type
+      await save(form.getPatch<PatchOf<T>>());
     } catch (error) {
       if (!(error instanceof VersionMismatchError)) throw error;
       // Someone else has changed the record since it was read: https://odata.atscript.dev/guide/writes#version-tokens
@@ -166,7 +165,7 @@ export function RecordStatus({ error }: { error?: string }) {
 function useFocusFirstField(enabled = true) {
   const id = useId();
   useEffect(() => {
-    if (enabled) focusFirstField(document.getElementById(id)!);
+    if (enabled) focusFirstField(document.getElementById(id));
   }, [id, enabled]);
   return id;
 }

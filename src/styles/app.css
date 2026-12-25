@@ -57,7 +57,7 @@ main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .roast b { width: 7px; height: 7px; border-radius: 50%; }
 
 /* Order status and cup grade: a pill with its name, never colour alone */
-:is(.pill, [data-grade] .as-suffix) { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+:is(.pill, .grade) { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 
 /* The order page, centred at most 1200 px wide: the header card with its actions and figures across it, then the
    items and, beside them in a 360 px column, the details form. The columns follow the page's own width, which the item
@@ -103,6 +103,9 @@ main > .loading { min-height: 100vh; } /* the footer stays below the screen to c
 .roast-steps > button { flex: 1; height: var(--v-fingertip-xs); border-radius: 6px; }
 .roast-steps > [aria-checked="true"] { box-shadow: inset 0 0 0 2px rgb(var(--current-bg)), 0 0 0 1px rgb(var(--current-hl) / 0.9); }
 .roast-name { flex: none; min-width: 8.4em; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* The cup score, and its grade beside it, or under it where the number would get too narrow */
+.cup-score { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cup-score input { flex: 1; min-width: 3.4em; text-align: right; font-variant-numeric: tabular-nums; }
 /* The quantity: −, the kg, +, and the line under them */
 .stepper { display: flex; gap: 6px; }
 .stepper input { min-width: 0; text-align: center; font-variant-numeric: tabular-nums; }

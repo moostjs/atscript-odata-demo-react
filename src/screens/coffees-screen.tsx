@@ -1,5 +1,5 @@
 // The coffees: the list, and one of them, or a new one, in a side sheet.
-import { defineCells, useTable, type AsRow } from "@atscript/react-table";
+import { defineCells, useTable } from "@atscript/react-table";
 import { useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 
@@ -37,14 +37,14 @@ export function CoffeesScreen() {
   const { search } = useLocation();
   const navigate = useNavigate();
   const [version, setVersion] = useState(0); // counts what may have changed the coffee in the sheet
-  const [receiving, setReceiving] = useState<Partial<CoffeeRow>>(); // "Receive beans…" was chosen for it
+  const [receiving, setReceiving] = useState<CoffeeRow>(); // "Receive beans…" was chosen for it
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const addressOf = (coffee: unknown) => ({ pathname: `/coffees/${coffee}`, search });
-  const open = (row: AsRow) => navigate(addressOf(row.ID));
+  const open = (coffee: unknown) => navigate(addressOf(coffee));
   const close = () => navigate({ pathname: "/coffees", search });
 
-  const table = useTable({
+  const table = useTable<CoffeeRow>({
     url: odata.urlOf(CoffeeRow),
     ...useListAddress(),
     defaultColumnNames: columns,
@@ -53,7 +53,7 @@ export function CoffeesScreen() {
     rowActions: {
       extra: [{ name: "receiveBeans", label: "Receive beans…", onInvoke: receive }],
     },
-    onMainAction: open,
+    onMainAction: (row) => open(row.ID),
     onAction(action, _ids, result) {
       actionToast(action, result);
       setVersion((count) => count + 1);
@@ -61,8 +61,8 @@ export function CoffeesScreen() {
   });
   const refresh = () => table.query({ silent: true });
 
-  function receive(row: AsRow) {
-    setReceiving(row as Partial<CoffeeRow>); // a table hands out its rows untyped
+  function receive(coffee: CoffeeRow) {
+    setReceiving(coffee);
     setDialogOpen(true);
   }
 
@@ -86,11 +86,11 @@ export function CoffeesScreen() {
         lead="Green-coffee lots on sale to cafés, by the kilo."
         item="coffee"
         cells={cells}
-        onOpen={open}
-        onNew={() => navigate(addressOf("new"))}
+        onOpen={(row) => open(row.ID)}
+        onNew={() => open("new")}
       >
         {id && (
-          <Sheet title={id === "new" ? "New coffee" : "Edit coffee"} onClose={close}>
+          <Sheet title={id === "new" ? "New coffee" : "Edit coffee"} record={id} onClose={close}>
             {id === "new" ? (
               <NewRecordForm
                 type={roastery.Coffee}

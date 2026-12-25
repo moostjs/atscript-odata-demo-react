@@ -19,7 +19,7 @@ interface OrderItemSheetProps {
 
 export function OrderItemSheet({ order, id, onChange, onClose }: OrderItemSheetProps) {
   return (
-    <Sheet title={id === "new" ? "New item" : "Edit item"} onClose={onClose}>
+    <Sheet title={id === "new" ? "New item" : "Edit item"} record={id} onClose={onClose}>
       {id === "new" ? (
         <NewRecordForm
           type={roastery.OrderItem}

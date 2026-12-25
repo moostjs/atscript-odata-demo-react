@@ -1,8 +1,9 @@
 // A dialog on Radix, in the looks of Atscript UI's own (its `as-action-form-*` classes).
+import { focusFirstField } from "@atscript/react-form";
 import { Dialog as Radix } from "radix-ui";
 import type { ReactNode } from "react";
 
-import { focusFirstField, useFocusReturn } from "../lib/focus";
+import { useFocusReturn } from "../lib/focus";
 
 interface DialogProps {
   open: boolean;
@@ -24,7 +25,9 @@ export function Dialog({ open, onClose, title, description, className = "", chil
           className={`as-action-form-content ${className}`}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
-            focusFirstField(event.currentTarget as HTMLElement);
+            const dialog = event.currentTarget as HTMLElement;
+            dialog.focus(); // it keeps the focus while there is no field yet
+            focusFirstField(dialog);
           }}
           onCloseAutoFocus={returnFocus}
         >

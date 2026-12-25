@@ -26,7 +26,7 @@ const app = defineShortcuts({
   toast: { "": "layer-0 shadow-popup", "[&.good]:": "current-hl-good-500", "[&.bad]:": "current-hl-error-500" },
 
   // Lists, records and the order page
-  search: { "": "scope-primary layer-0 h-fingertip current-outline-hl", "focus-within:": "current-border-hl outline i8-apply-outline", "[&>span]:": "text-current/60" },
+  search: { "": "scope-primary layer-0 h-fingertip current-outline-hl", "focus-within:": "current-border-hl outline i8-apply-outline", "[&>span]:": "text-current/60", "[&>input]:placeholder:": "text-current/65" },
   "more-filters": "scope-primary text-current-hl",
   selcount: "scope-primary bg-current-hl/15 text-current-hl", // as Atscript UI's filter chips
   named: { [whenCanHover]: { "hover:": "scope-primary text-current-hl underline" } }, // the link to a record
@@ -42,8 +42,10 @@ const app = defineShortcuts({
   "order-who": "text-current/80",
   figures: "[&_dt]:text-current/60",
 
-  // The custom form fields (components/fields/): the roast scale in the roast dots' colours
+  // The custom form fields (components/fields/): the roast scale in the roast dots' colours, and the cup grade, a pill
+  // like the order statuses
   "roast-scale": { "[&_[role=radio]]:": "scope-secondary bg-scope-color-500/25", "[&_[role=radio].on]:": "bg-scope-color-500" },
+  grade: { "": "scope-grey surface-100", "[&[data-grade=good]]:": "scope-secondary", "[&[data-grade=excellent]]:": "scope-primary", "[&[data-grade=outstanding]]:": "scope-good" },
   "line-total": "text-current/60",
   "about-dialog": { "[&_.powered]:": "scope-primary text-current-hl", "[&_.note]:": "text-current/60" },
 
@@ -55,11 +57,6 @@ const app = defineShortcuts({
   // label's own ::after is the required " *").
   // https://ui.atscript.dev/forms/change-tracking#the-default-marker-and-how-to-restyle-it
   "as-default-field": {
-    // The cup score's grade (components/fields/cup-score.tsx), a pill like the order statuses
-    "[&[data-grade]_.as-suffix]:": "scope-grey surface-100",
-    "[&[data-grade=good]_.as-suffix]:": "scope-secondary",
-    "[&[data-grade=excellent]_.as-suffix]:": "scope-primary",
-    "[&[data-grade=outstanding]_.as-suffix]:": "scope-good",
     "[&:is([data-dirty])]:before:": "",
     "[.edit_&:is([data-dirty])_.as-field-label]:": "text-current-hl",
     "[.edit_&:is([data-dirty])_.as-field-header-content]:after:":

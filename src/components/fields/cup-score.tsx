@@ -1,7 +1,7 @@
-// Atscript UI's own decimal input with the SCA grade of the score beside it, which follows what is typed. On Coffee's
-// score by `@ui.form.component 'cup-score'`. AsDecimal keeps the value the text it is, as an amount of money needs.
+// A cup score with its SCA grade beside it, which follows what is typed. On Coffee's score by
+// `@ui.form.component 'cup-score'`. The hook writes the text a decimal is, digit by digit: right for money too.
 // https://ui.atscript.dev/forms/custom-components-react
-import { AsDecimal, type AsComponentProps } from "@atscript/react-form";
+import { AsFieldShell, useAsDecimalInput, type AsComponentProps } from "@atscript/react-form";
 
 const GRADES = [
   { from: 90, name: "Outstanding", id: "outstanding" },
@@ -10,22 +10,32 @@ const GRADES = [
   { from: 0, name: "Below specialty", id: "below" },
 ];
 
-export function CupScore(props: AsComponentProps<string | number | null>) {
-  const { value, inputId, ariaDescribedBy = "" } = props;
+export function CupScore(props: AsComponentProps<string | null>) {
+  const { value, inputId, disabled, readonly, required, error, ariaDescribedBy } = props;
+  const { inputProps } = useAsDecimalInput(props);
   const grade = value ? GRADES.find(({ from }) => Number(value) >= from) : undefined;
   const gradeId = `${inputId}-grade`;
   return (
-    <>
-      <AsDecimal
-        {...props}
-        suffix={grade?.name}
-        data-grade={grade?.id}
-        ariaDescribedBy={`${ariaDescribedBy} ${gradeId}`.trim()}
-      />
-      {/* The input is described by the grade: a suffix is for the eyes alone */}
-      <span id={gradeId} className="as-sr-only">
-        {grade?.name}
-      </span>
-    </>
+    <AsFieldShell {...props}>
+      <div className="cup-score">
+        <input
+          {...inputProps}
+          id={inputId}
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
+          disabled={disabled}
+          readOnly={readonly}
+          aria-required={required || undefined}
+          aria-invalid={!!error || undefined}
+          aria-describedby={[ariaDescribedBy, grade && gradeId].filter(Boolean).join(" ") || undefined}
+        />
+        {grade && (
+          <span id={gradeId} className="grade" data-grade={grade.id}>
+            {grade.name}
+          </span>
+        )}
+      </div>
+    </AsFieldShell>
   );
 }

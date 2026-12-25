@@ -4,15 +4,17 @@ import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 interface SheetProps {
   /** What it is for: "Edit coffee". */
   title: string;
+  /** What it shows: another record takes the focus anew. */
+  record: string;
   onClose: () => void;
   children: ReactNode;
 }
 
-export function Sheet({ title, onClose, children }: SheetProps) {
+export function Sheet({ title, record, onClose, children }: SheetProps) {
   const root = useRef<HTMLElement>(null);
   const opener = useRef<HTMLElement>(null); // what had the focus on the page beside the sheet
 
-  useLayoutEffect(() => root.current?.focus(), []); // then the form in it, once it is there, puts it into its first field
+  useLayoutEffect(() => root.current?.focus(), [record]); // then the form in it, once it is there, puts it into its first field
   useEffect(
     () => () => {
       if (document.activeElement === document.body) opener.current?.focus();
