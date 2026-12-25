@@ -66,6 +66,7 @@ export function QuantityStepper(props: AsComponentProps<number | null>) {
           aria-required={required || undefined}
           aria-invalid={!!error || undefined}
           aria-describedby={[ariaDescribedBy, line && lineId].filter(Boolean).join(" ") || undefined}
+          autoFocus={kg !== undefined} // an item that has its coffee opens in its quantity
           onFocus={selectOnFocus}
           onKeyDown={onKeyDown}
           onBlur={onBlur}
