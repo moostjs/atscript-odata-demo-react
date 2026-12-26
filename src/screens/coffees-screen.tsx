@@ -118,7 +118,7 @@ export function CoffeesScreen() {
         type={roastery.receiveBeansParams}
         preset={{ coffee: receiving?.ID }}
         submit={async (params) => {
-          // An action of the service, typed by its handle: https://odata.atscript.dev/guide/operations#calling-an-operation
+          // An action of the service, typed by its handle: https://odata.atscript.dev/guide/operations-browser#calling-an-operation
           const { message } = await odata.call(ops.receiveBeans, { params });
           toast("good", "Receive beans", message);
           refresh();

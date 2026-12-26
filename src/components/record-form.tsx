@@ -75,7 +75,7 @@ export function EditRecordForm<T extends TAtscriptAnnotatedType>(props: EditReco
   const { type, item, path, record, save, reload, remove, autoFocus = false } = props;
   const [data] = useState(record);
   const { def, formData } = useAsFormDef(type, { data, mode: "edit" });
-  const { busy, errors, send } = useSend();
+  const { busy, errors, send, clearErrors } = useSend();
   const [notice, setNotice] = useState("");
   const [asksToDelete, setAsksToDelete] = useState(false);
   const form = useAsForm({ def, formData, errors, loading: busy, trackChanges: true, onSubmit: () => send(submit) });
@@ -84,7 +84,16 @@ export function EditRecordForm<T extends TAtscriptAnnotatedType>(props: EditReco
   useLeaveGuard(form, path);
 
   // https://ui.atscript.dev/forms/change-tracking#a-row-from-a-query-library
-  useLayoutEffect(() => void form.rebaseOnto(record), [form, record]);
+  useLayoutEffect(() => {
+    form.rebaseOnto(record);
+    clearErrors(); // they were about the values before
+  }, [form, record, clearErrors]);
+
+  // The service's message can stand at a field the user has not changed, where revert() leaves it
+  function discard() {
+    clearErrors();
+    form.revert();
+  }
 
   async function submit() {
     setNotice("");
@@ -92,7 +101,7 @@ export function EditRecordForm<T extends TAtscriptAnnotatedType>(props: EditReco
       await save(form.getPatch<PatchOf<T>>());
     } catch (error) {
       if (!(error instanceof VersionMismatchError)) throw error;
-      // Someone else has changed the record since it was read: https://odata.atscript.dev/guide/writes#version-tokens
+      // Someone else has changed the record since it was read: https://odata.atscript.dev/guide/version-tokens
       await reload();
       setNotice(
         "Changed by someone else since you opened it. Your edits are kept on top of the new version; save again.",
@@ -126,7 +135,7 @@ export function EditRecordForm<T extends TAtscriptAnnotatedType>(props: EditReco
               </button>
             )}
             <span className="spacer" />
-            <button type="button" className="c8-flat btn" disabled={!isDirty} onClick={() => form.revert()}>
+            <button type="button" className="c8-flat btn" disabled={!isDirty} onClick={discard}>
               Discard
             </button>
             <button type="submit" className="scope-primary c8-filled btn" disabled={!isDirty}>

@@ -135,6 +135,8 @@ main > .loading { min-height: 100vh; } /* the footer stays below the screen to c
 @media (max-width: 1023px) {
   .screen.with-sheet { grid-template-columns: minmax(0, 1fr); }
   .sheet { position: fixed; inset: var(--hdr) 0 0 auto; width: min(440px, 100%); z-index: 24; }
+  /* Messages at the top, as the buttons of the sheet are at the bottom */
+  .toasts { top: 0; bottom: auto; padding-top: max(16px, env(safe-area-inset-top)); }
 }
 @media (max-width: 719px) {
   :root { --hdr: 0px; }

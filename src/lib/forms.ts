@@ -3,7 +3,7 @@ import type { TAtscriptAnnotatedType, TAtscriptDataType } from "@atscript/typesc
 import { ClientError } from "@atscript/db-client";
 import { createAsFormDef, createDefaultTypes, useAsForm, type AsFormHandle } from "@atscript/react-form";
 import { FORM_ERROR_KEY, validatorErrorsToMap } from "@atscript/ui";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 import { CupScore } from "../components/fields/cup-score";
 import { QuantityStepper } from "../components/fields/quantity-stepper";
@@ -23,6 +23,8 @@ export function useSend() {
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>();
 
+  const clearErrors = useCallback(() => setErrors(undefined), []);
+
   async function send(request: () => Promise<unknown>): Promise<void> {
     setErrors(undefined);
     setBusy(true);
@@ -35,7 +37,7 @@ export function useSend() {
       setBusy(false);
     }
   }
-  return { busy, errors, send };
+  return { busy, errors, send, clearErrors };
 }
 
 /** A form for a new value of `type`: its defaults, and `preset` for the fields the page knows already. */

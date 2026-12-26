@@ -1,6 +1,6 @@
 // The actions on one order, as buttons. The order says which of them the service takes now (canConfirm, canShip and
 // canCancel, as its $metadata declares), and each is called by its typed handle.
-// https://odata.atscript.dev/guide/operations#availability
+// https://odata.atscript.dev/guide/operations-browser#availability
 import { useState } from "react";
 
 import { OrderCancelParams, type Order } from "../generated/roastery.as";

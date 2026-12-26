@@ -7,7 +7,7 @@ export const isRecordId = (text = "") => /^\d+$/.test(text);
 
 /** Reads one record when the component mounts, when `version` changes, and on `reload()`. Another record needs another
  *  `key` on the component. Reads made together with those of a table go out with them, as one $batch:
- *  https://odata.atscript.dev/guide/browser-client#batching */
+ *  https://odata.atscript.dev/guide/batching */
 export function useRecord<R>(read: (signal?: AbortSignal) => Promise<R | null>, version = 0) {
   const [{ record, error }, setState] = useState<{ record?: R; error?: string }>({});
 

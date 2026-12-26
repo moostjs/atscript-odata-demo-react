@@ -1,6 +1,6 @@
 // The page of a list: its title, the toolbar and the table, and a side sheet next to them (`children`). The table reads
 // the entity set's columns, filters, value helps and actions from the service's $metadata.
-// https://odata.atscript.dev/guide/operations#actions-in-atscript-ui
+// https://odata.atscript.dev/guide/operations-browser#actions-in-atscript-ui
 import {
   AsTableRoot,
   AsWindowTable,
