@@ -113,6 +113,11 @@ main > .loading { min-height: 100vh; } /* the footer stays below the screen to c
 .stepper .btn > span { font-size: 18px; font-weight: 500; }
 .line-total { font-size: 12.5px; font-variant-numeric: tabular-nums; }
 
+/* Sales: the filters, the charts, the groups */
+.sales { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.sales-filters { padding: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; }
+.sales-groups { padding: 12px; }
+
 /* About (components/about-dialog.tsx): the latte in a circle, the app in two lines, centred */
 .about-dialog .as-action-form-body { align-items: center; justify-content: center; gap: 8px; padding-block: 24px 20px; text-align: center; text-wrap: balance; }
 .about-dialog img { margin-bottom: 8px; border-radius: 50%; }

@@ -6,6 +6,7 @@ import { NewOrderScreen } from "./screens/new-order-screen";
 import { NotFoundScreen } from "./screens/not-found-screen";
 import { OrderScreen } from "./screens/order-screen";
 import { OrdersScreen } from "./screens/orders-screen";
+import { SalesScreen } from "./screens/sales-screen";
 
 export const routes: RouteObject[] = [
   {
@@ -16,6 +17,7 @@ export const routes: RouteObject[] = [
       { path: "/orders", element: <OrdersScreen /> },
       { path: "/orders/new", element: <NewOrderScreen /> },
       { path: "/orders/:id/:item?", element: <OrderScreen /> },
+      { path: "/sales", element: <SalesScreen /> },
       { path: "*", element: <NotFoundScreen /> },
     ],
   },

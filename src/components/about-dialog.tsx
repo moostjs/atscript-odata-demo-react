@@ -21,7 +21,7 @@ export function AboutDialog() {
           <a className="powered" href="https://odata.atscript.dev" target="_blank" rel="noopener">
             Powered by Atscript OData
           </a>
-          <p>A sample back office for a coffee roaster: its coffees and the orders of the cafés that buy them.</p>
+          <p>A sample back office for a coffee roaster: its coffees, the orders of the cafés that buy them, and the sales.</p>
           <p className="note">Sample data, shared with everyone and reset every 30 minutes.</p>
         </div>
         <footer className="as-action-form-footer">

@@ -1,8 +1,9 @@
 # Roastery in React: an Atscript UI app over an OData v4 service
 
-Roastery is a coffee roaster's wholesale desk: its coffees, and the orders of the cafés that buy them. Its screens are
-[Atscript UI](https://ui.atscript.dev)'s React tables and forms, and the page talks to an OData v4 service with the
-browser client of [Atscript OData](https://odata.atscript.dev), with no server of your own in between.
+Roastery is a coffee roaster's wholesale desk: its coffees, the orders of the cafés that buy them, and its sales as key
+figures, charts and totals that the service adds up. Its screens are [Atscript UI](https://ui.atscript.dev)'s React
+tables, charts and forms, and the page talks to an OData v4 service with the browser client of
+[Atscript OData](https://odata.atscript.dev), with no server of your own in between.
 
 ![The Coffees list with a coffee open beside it](.github/screenshot.png)
 
@@ -29,11 +30,11 @@ Its orders are draft-enabled, as in SAP® CAP, and the app saves them like any o
 | --- | --- | --- |
 | `atscript.config.ts` | you | Atscript's plugins; the OData plugin turns `src/generated/roastery.xml` into types on every build |
 | `src/generated/` | the tools | `roastery.xml` (the service's `$metadata`), `roastery.value-helps.json` (the language it was read in), `roastery.as` (the types), `roastery.model.gen.ts` (the service model and the operation handles). Never edit these files: `pnpm generate` and the build write them |
-| `src/model/roastery.ui.as` | you | `annotate` blocks over the generated types: column widths, the form grid, hidden fields, custom form fields |
+| `src/model/roastery.ui.as` | you | `annotate` blocks over the generated types: column widths, the form grid, hidden fields, custom form fields, and what the Sales page groups by and adds up |
 | `src/model/coffee-row.as` | you | the Sold column the page adds to Coffees, on a view of Coffees |
 | `src/odata.ts` | you | the OData client factory, Atscript UI's source of data, and how Sold is computed |
 | `src/main.tsx`, `src/routes.tsx`, `src/app.tsx` | you | the entry, the routes, and the shell, whose first screen waits for the live `$metadata` |
-| `src/screens/` | you | Coffees, Orders, one order, a new order |
+| `src/screens/` | you | Coffees, Orders, one order, a new order, and Sales with its [key figures](https://ui.atscript.dev/tables/kpis), [charts](https://ui.atscript.dev/tables/charts) and [totals](https://ui.atscript.dev/tables/totals) |
 | `src/components/` | you | what the screens are made of: the list page and its toolbar, the forms of a record, the side sheet, the dialogs; our own form fields in `fields/` |
 | `src/lib/` | you | what the screens share: reading a record, sending a form, a list's state in the address, the guard of unsaved edits, toasts, the theme |
 | `vite.config.ts` | you | the Vite plugins and the proxy to `ODATA_URL` |

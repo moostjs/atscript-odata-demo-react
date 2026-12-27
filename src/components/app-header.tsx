@@ -7,6 +7,7 @@ import { AboutDialog } from "./about-dialog";
 const screens = [
   { path: "/coffees", title: "Coffees" },
   { path: "/orders", title: "Orders" },
+  { path: "/sales", title: "Sales" },
 ];
 
 export function AppHeader() {
