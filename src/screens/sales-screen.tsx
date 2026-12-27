@@ -1,13 +1,56 @@
 // What the cafés ordered, in totals: charts that filter each other and the groups under them, from one entity set. The
 // service adds up every number ($apply). Which fields make groups and which are added up is marked in
 // src/model/roastery.ui.as. https://ui.atscript.dev/tables/totals, https://ui.atscript.dev/tables/charts
-import { AsAnalyticalTable, AsChart, AsFilters, AsKpis, AsTableRoot, useTable, type KpiTile, type TableGroupingInput } from "@atscript/react-table";
+import {
+  AsAnalyticalTable,
+  AsChart,
+  AsExportButton,
+  AsFilters,
+  AsKpis,
+  AsPresetPicker,
+  AsTableRoot,
+  STANDARD_PRESET_ID,
+  useTable,
+  type AsPresetConfig,
+  type KpiTile,
+  type TableGroupingInput,
+} from "@atscript/react-table";
 
 import * as roastery from "../generated/roastery.as";
+import { SAVED_VIEWS } from "../lib/saved-views";
 import { useListAddress } from "../lib/tables";
 import { odata } from "../odata";
 
 const GROUPING: TableGroupingInput = { by: ["country_code", "cafe_ID", "orderMonth"] };
+
+// The views of the page: ours, and those the visitor saves. A view decides how the table starts, "Standard" at first; a
+// link with filters is applied after it. https://ui.atscript.dev/tables/presets
+const START = {
+  filters: ["orderDate", "country_code", "cafe_ID"], // the fields in the filter bar
+  columns: { columnNames: ["ID", "status_code", "cafe_ID", "country_code", "orderDate", "total"] }, // of the orders behind a group
+};
+const PRESET: AsPresetConfig = {
+  app: "roastery",
+  tableKey: "sales",
+  url: SAVED_VIEWS,
+  systemPresets: [
+    { id: STANDARD_PRESET_ID, label: "Standard", content: START },
+    {
+      id: "month",
+      label: "This month",
+      content: { ...START, filterOps: { orderDate: [{ type: "eq", value: ["month"] }] } },
+    },
+    {
+      id: "germany",
+      label: "Germany by café",
+      content: {
+        ...START,
+        filterOps: { country_code: [{ type: "eq", value: ["DE"] }] },
+        grouping: { by: ["cafe_ID", "orderMonth"] },
+      },
+    },
+  ],
+};
 
 /** One goal for all orders, so none for a part of them. */
 const goal: KpiTile["target"] = ({ currency, filters, search, hasOtherConditions }) =>
@@ -27,8 +70,7 @@ export function SalesScreen() {
     ...useListAddress(), // filters, groups and totals live in the URL
     forceFilters: { status_code: { $ne: "X" } }, // a cancelled order is no sale
     defaultGrouping: GROUPING,
-    defaultFilterFields: ["orderDate", "country_code", "cafe_ID"],
-    defaultColumnNames: ["ID", "status_code", "cafe_ID", "country_code", "orderDate", "total"], // of the orders behind a group
+    preset: PRESET,
     queryRows: false,
   });
   return (
@@ -41,10 +83,13 @@ export function SalesScreen() {
         </header>
         <div className="sales">
           <section className="card layer-0 sales-filters">
+            <AsPresetPicker />
             <AsFilters />
             <button type="button" className="more-filters" onClick={() => table.showConfigDialog("filters")}>
               + More filters
             </button>
+            {/* the groups with all their levels, also the closed ones; the dialog offers the orders too */}
+            <AsExportButton format="xlsx" content="groups" filename="sales" totals filters pageSize={200} />
           </section>
           <AsKpis compare="before" date="orderDate" tiles={TILES} />
           <div className="as-page-charts">
