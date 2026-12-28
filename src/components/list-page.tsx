@@ -27,7 +27,8 @@ interface ListPageProps {
 }
 
 export function ListPage({ table, title, lead, item, cells, onOpen, onNew, children }: ListPageProps) {
-  const total = useTableState((state) => state.totalCount, table);
+  // no number where the rows could not be read: 0 would say that there are none
+  const total = useTableState((state) => (state.queryError ? undefined : state.totalCount), table);
   return (
     <AsTableRoot table={table} types={cellTypes}>
       <title>{`${title} · Roastery`}</title>

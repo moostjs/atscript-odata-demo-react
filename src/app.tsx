@@ -37,7 +37,9 @@ function Loading() {
   );
 }
 
-/** The shell shows at once; the first screen waits for the live $metadata (src/odata.ts). */
+/** The shell shows at once; the first screen waits for the live $metadata (src/odata.ts). This page is only for a start
+ *  without the service. When it goes away later, the tables keep what they show, say "Offline, data from …", and load
+ *  again when it is back. https://ui.atscript.dev/tables/offline */
 function Screen() {
   if (use(connected)) return <Outlet />;
   return (

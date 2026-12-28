@@ -15,6 +15,7 @@ import {
   type KpiTile,
   type TableGroupingInput,
 } from "@atscript/react-table";
+import { useNavigate } from "react-router";
 
 import * as roastery from "../generated/roastery.as";
 import { SAVED_VIEWS } from "../lib/saved-views";
@@ -28,6 +29,7 @@ const GROUPING: TableGroupingInput = { by: ["country_code", "cafe_ID", "orderMon
 const START = {
   filters: ["orderDate", "country_code", "cafe_ID"], // the fields in the filter bar
   columns: { columnNames: ["ID", "status_code", "cafe_ID", "country_code", "orderDate", "total"] }, // of the orders behind a group
+  sorters: [{ field: "orderDate", direction: "desc" as const }], // the newest order first
 };
 const PRESET: AsPresetConfig = {
   app: "roastery",
@@ -65,13 +67,15 @@ const TILES: KpiTile[] = [
 ];
 
 export function SalesScreen() {
+  const navigate = useNavigate();
   const table = useTable({
     url: odata.urlOf(roastery.Order),
     ...useListAddress(), // filters, groups and totals live in the URL
     forceFilters: { status_code: { $ne: "X" } }, // a cancelled order is no sale
     defaultGrouping: GROUPING,
     preset: PRESET,
-    queryRows: false,
+    queryRows: false, // the page shows totals; the orders of a group are read when it opens
+    onMainAction: (row) => navigate(`/orders/${row.ID}`), // a click on an order in a group
   });
   return (
     <AsTableRoot table={table}>
@@ -93,13 +97,16 @@ export function SalesScreen() {
           </section>
           <AsKpis compare="before" date="orderDate" tiles={TILES} />
           <div className="as-page-charts">
-            <AsChart by="orderMonth" total="total" type="bars" label="Revenue by month" />
+            {/* the service has the month as a text, "2026-12": `period` says so, and the chart keeps the order of time */}
+            <AsChart by={{ field: "orderMonth", period: "month" }} total="total" label="Revenue by month" />
             <AsChart by="country_code" total="total" label="Revenue by country" />
             <AsChart by="cafe_ID" total="total" limit={8} label="Best cafés" />
             <AsChart by="status_code" total={{ fn: "count", field: "*" }} type="donut" label="Orders by status" />
           </div>
           <section className="card layer-0 sales-groups">
-            <AsAnalyticalTable label="Sales by group" />
+            {/* the last level opens its first orders in the table, "All … rows" the rest in a dialog.
+                https://ui.atscript.dev/tables/totals#rows-inside */}
+            <AsAnalyticalTable label="Sales by group" groupRows="inside" />
           </section>
         </div>
       </div>
