@@ -10,6 +10,7 @@ import {
   AsPresetPicker,
   AsTableRoot,
   STANDARD_PRESET_ID,
+  browserPresets,
   useTable,
   type AsPresetConfig,
   type KpiTile,
@@ -18,7 +19,6 @@ import {
 import { useNavigate } from "react-router";
 
 import * as roastery from "../generated/roastery.as";
-import { SAVED_VIEWS } from "../lib/saved-views";
 import { useListAddress } from "../lib/tables";
 import { odata } from "../odata";
 
@@ -34,7 +34,9 @@ const START = {
 const PRESET: AsPresetConfig = {
   app: "roastery",
   tableKey: "sales",
-  url: SAVED_VIEWS,
+  // What the visitor saves stays in this browser: another device does not have it, and Safari deletes it after 7 days of
+  // use without a visit. https://ui.atscript.dev/tables/browser-presets
+  store: browserPresets(),
   systemPresets: [
     { id: STANDARD_PRESET_ID, label: "Standard", content: START },
     {
@@ -88,7 +90,8 @@ export function SalesScreen() {
         <div className="sales">
           <section className="card layer-0 sales-filters">
             <AsPresetPicker />
-            <AsFilters />
+            {/* on a phone one line that says what is on: https://ui.atscript.dev/tables/filtering#fold */}
+            <AsFilters fold />
             <button type="button" className="more-filters" onClick={() => table.showConfigDialog("filters")}>
               + More filters
             </button>

@@ -8,14 +8,12 @@ import { setDefaultClientFactory } from "@atscript/ui";
 
 import * as roastery from "./generated/roastery.as";
 import { model } from "./generated/roastery.model.gen";
-import { SAVED_VIEWS, SavedViewsClient } from "./lib/saved-views";
 import { CoffeeRow } from "./model/coffee-row.as";
 
 export const odata = createODataClientFactory({
   services: [{ baseUrl: "/odata/v4/roastery", model, types: roastery }],
 });
-// The saved views of a table are not of the service: they stay in the browser.
-setDefaultClientFactory((url, options) => (url === SAVED_VIEWS ? new SavedViewsClient() : odata(url, options)));
+setDefaultClientFactory(odata);
 
 // Sold on Coffees (src/model/coffee-row.as), which the service doesn't have: the kg of the coffee in the orders that
 // weren't cancelled, one aggregate() on OrderItems per page of rows.
