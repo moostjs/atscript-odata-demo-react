@@ -13,6 +13,7 @@ import {
   browserPresets,
   useTable,
   type AsPresetConfig,
+  type ChartTotalChoice,
   type KpiTile,
   type TableGroupingInput,
 } from "@atscript/react-table";
@@ -67,6 +68,13 @@ const TILES: KpiTile[] = [
   { total: { fn: "avg", field: "total" }, label: "Average order" },
   { total: { fn: "countDistinct", field: "cafe_ID" }, label: "Cafés" },
 ];
+// The title of the first chart is a menu with these, in the words of the tiles. The choice is in the address and in a
+// saved view, by the chart's `name`. https://ui.atscript.dev/tables/charts#choices
+const CHART_TOTALS: ChartTotalChoice[] = [
+  { total: "total", label: "Revenue" },
+  { total: { fn: "count", field: "*" }, label: "Orders" },
+  { total: { fn: "avg", field: "total" }, label: "Average order" },
+];
 
 export function SalesScreen() {
   const navigate = useNavigate();
@@ -101,7 +109,7 @@ export function SalesScreen() {
           <AsKpis compare="before" date="orderDate" tiles={TILES} />
           <div className="as-page-charts">
             {/* the service has the month as a text, "2026-12": `period` says so, and the chart keeps the order of time */}
-            <AsChart by={{ field: "orderMonth", period: "month" }} total="total" label="Revenue by month" />
+            <AsChart name="main" by={{ field: "orderMonth", period: "month" }} totalChoices={CHART_TOTALS} />
             <AsChart by="country_code" total="total" label="Revenue by country" />
             <AsChart by="cafe_ID" total="total" limit={8} label="Best cafés" />
             <AsChart by="status_code" total={{ fn: "count", field: "*" }} type="donut" label="Orders by status" />
